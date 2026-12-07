@@ -43,6 +43,15 @@ __screenshots__/
 .DS_Store
 Thumbs.db
 
-.claude
+# Claude Code: commit the capstone kit; ignore generated plugin files,
+# personal settings, local memory/plans and the issue worktrees.
+.claude/*
+!.claude/settings.json
+!.claude/hooks/
+!.claude/agents/
+!.claude/skills/
+.claude/skills/*
+!.claude/skills/resolve-github-issue/
+!.claude/skills/angular-component/
 .vscode
 package-lock.json
