@@ -1,1 +1,5 @@
 <p>list-documents-page works!</p>
+
+@for (item of items; track $index) {
+    <app-list-items-page [item]="item"></app-list-items-page>    
+}
