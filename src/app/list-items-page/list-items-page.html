@@ -1,1 +1,5 @@
-<p>list-items-page works!</p>
+<div class="list-items-page">
+    <span>Item ID: {{ item?.id }}</span>
+    <span>Item Name: {{ item?.name }}</span>
+    <button (click)="onClick()">{{ clickMeLabel() }}</button>
+</div>
