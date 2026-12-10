@@ -19,8 +19,25 @@ describe('ListItemsPage', () => {
     expect(component).toBeTruthy();
   });
 
-  it('should render content', () => {
+  it('should render content', async () => {
+    fixture.componentRef.setInput('item', { id: 7, name: 'Widget' });
+    await fixture.whenStable();
+
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('p')?.textContent).toContain('list-items-page works!');
+    expect(compiled.textContent).toContain('Item ID: 7');
+    expect(compiled.textContent).toContain('Item Name: Widget');
+    expect(compiled.querySelector('button')?.textContent).toContain('Click Me');
+  });
+
+  it('should update the button label on click', async () => {
+    vi.spyOn(console, 'log').mockImplementation(() => undefined);
+    fixture.componentRef.setInput('item', { id: 7, name: 'Widget' });
+    await fixture.whenStable();
+
+    const button = (fixture.nativeElement as HTMLElement).querySelector('button') as HTMLButtonElement;
+    button.click();
+    await fixture.whenStable();
+
+    expect(button.textContent).toContain('Clicked on Widget');
   });
 });
